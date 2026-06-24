@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Departments - CarePlus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        nav {
+            background-color: #343a40;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 400px; /* പേജ് ബ്ലാങ്ക് ആയാലും ഭംഗി നിലനിർത്താൻ */
+        }
+        .title {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        /* ഗ്രിഡ് ലേഔട്ട് */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        /* ഡിപ്പാർട്ട്മെന്റ് കാർഡുകൾ */
+        .dept-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid #007bff;
+            transition: transform 0.2s;
+        }
+        .dept-card:hover {
+            transform: translateY(-5px);
+        }
+        .dept-card h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        .dept-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .btn-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 50px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CarePlus Hospital</h1>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctors/">Our Doctors</a>
+        <a href="/departments/">Departments</a>
+        <a href="/Booking/">Book Appointment</a>
+        {% if user.is_authenticated %}
+            <a href="/view-bookings/">View Bookings</a>
+            <a href="/logout/" style="color: #c19191;">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        <h2 class="title">Medical Departments</h2>
+        
+        <div class="departments-grid">
+            {% for d in dept %}
+            <div class="dept-card">
+                <h3>{{ d.dep_name }}</h3>
+                <p>{{ d.dep_description }}</p>
+                <a href="/departments/{{ d.id }}/doctors/" class="btn-link">View Doctors &rarr;</a>
+            </div>
+            {% empty %}
+            <p style="text-align: center; grid-column: 1/-1; color: #777; font-size: 16px; margin-top: 20px;">
+                No departments available at the moment.
+            </p>
+            {% endfor %}
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CarePlus Hospital. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
